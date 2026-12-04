@@ -16,11 +16,3 @@ Open the repository in a Dev Containers compatible editor and reopen it in the c
 | `npm pack` | Build and create the npm package archive. |
 
 GitHub Actions runs lint, tests, and a package dry run on pull requests.
-
-## Coding Conventions
-
-- Write library modules in strict TypeScript and expose public APIs through `src/index.ts`.
-- Use ECMAScript modules and keep argument handling and output in the command-line entry point.
-- Use descriptive names, two-space indentation, and consistent formatting. Run the type checker, linter, and tests before opening a pull request.
-
-Project reference pages cover the repository layout and tooling. [Repository Structure](wiki/Repository-Structure.md) · [Package Dependencies](wiki/Package-Dependencies.md)
