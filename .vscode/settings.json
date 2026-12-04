@@ -1,0 +1,12 @@
+{
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Follow Conventional Commits 1.0.0. Write the subject and any body or footers entirely in English, regardless of the language of the diff, branch name, or recent commits. Example: feat(simulator): add irrigation schedule updates."
+    }
+  ],
+  "github.copilot.chat.pullRequestDescriptionGeneration.instructions": [
+    {
+      "text": "Write the pull request title and description entirely in English. In the description, add a separate closing line for each issue the pull request resolves. Use Closes #<issue-number> for an issue in this repository and Closes <owner>/<repository>#<issue-number> for an issue in another repository. Use issue numbers supported by the available context, such as the branch name or an explicit issue reference. Omit closing lines when no issue can be identified."
+    }
+  ]
+}

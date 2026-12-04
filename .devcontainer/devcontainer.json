@@ -1,0 +1,6 @@
+{
+  "name": "Subak",
+  "image": "node:26.13.0-bookworm",
+  "remoteUser": "node",
+  "postCreateCommand": "npm ci"
+}
