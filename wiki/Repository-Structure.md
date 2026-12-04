@@ -6,7 +6,8 @@
 │   └── devcontainer.json
 ├── .github/
 │   └── workflows/
-│       └── ci.yml
+│       ├── ci.yml
+│       └── publish-wiki.yml
 ├── src/
 │   ├── cli.js
 │   └── index.ts
@@ -14,6 +15,7 @@
 │   └── package.test.js
 ├── wiki/
 │   ├── Coding-Conventions.md
+│   ├── Home.md
 │   ├── Package-Dependencies.md
 │   └── Repository-Structure.md
 ├── .gitignore
@@ -29,7 +31,7 @@
 | Path | Purpose |
 | --- | --- |
 | `.devcontainer/` | Define the development container used to build and test the TypeScript project. |
-| `.github/workflows/` | Run automated checks for pull requests. |
+| `.github/workflows/` | Run automated checks for pull requests and publish the GitHub Wiki. |
 | `src/` | Contain the simulator core and the command-line entry point. The core calculates model results. The command reads settings and exports those results. |
 | `tests/` | Verify the simulator’s calculations and the command’s behavior with small, repeatable cases. |
 | `wiki/` | English Markdown documentation for the project’s GitHub Wiki. |
