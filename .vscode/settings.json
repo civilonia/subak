@@ -1,0 +1,7 @@
+{
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Follow Conventional Commits 1.0.0. Write the subject and any body or footers entirely in English, regardless of the language of the diff, branch name, or recent commits. Example: feat(simulator): add irrigation schedule updates."
+    }
+  ]
+}
