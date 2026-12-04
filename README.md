@@ -16,3 +16,7 @@ Open the repository in a Dev Containers compatible editor and reopen it in the c
 | `npm pack` | Build and create the npm package archive. |
 
 GitHub Actions runs lint, tests, and a package dry run on pull requests.
+
+## Project Wiki
+
+The project wiki covers the repository layout, package dependencies, and coding conventions. To update it, add or edit Markdown files in `wiki/` and open a pull request. The Publish GitHub Wiki workflow publishes the pages after the changes reach the default branch. [Subak GitHub Wiki](https://github.com/civilonia/subak/wiki)
