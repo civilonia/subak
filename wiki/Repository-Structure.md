@@ -13,6 +13,7 @@
 ├── tests/
 │   └── package.test.js
 ├── wiki/
+│   ├── Coding-Conventions.md
 │   ├── Package-Dependencies.md
 │   └── Repository-Structure.md
 ├── .gitignore
