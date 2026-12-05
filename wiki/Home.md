@@ -2,6 +2,10 @@
 
 Welcome to the Subak Wiki. Subak is a TypeScript library project for simulating the irrigation model described by Lansing et al. (2017). [Adaptive self-organization of Bali’s ancient rice terraces](https://pmc.ncbi.nlm.nih.gov/articles/PMC5488911/)
 
+## Simulation Model
+
+- Lattice setup, harvest equation, irrigation update rules, and comparison with the paper's figures. [Simulation Rules](https://github.com/civilonia/subak/wiki/Simulation-Rules)
+
 ## Developer Documentation
 
 - Project layout and the purpose of each directory. [Repository Structure](https://github.com/civilonia/subak/wiki/Repository-Structure)
