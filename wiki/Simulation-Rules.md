@@ -12,10 +12,12 @@ Each site in an $L \times L$ square lattice represents one farm. Its state $C_i(
 | $N$ | Number of irrigation schedules | $4$ |
 | $H_0$ | Harvest before losses | $5$ |
 | $r$ | Radius of the pest neighborhood in lattice units | $2$ |
-| $a$ | Pest damage weight | Varies by experiment |
-| $b$ | Water stress weight | Varies by experiment |
+| $a$ | Pest damage weight | $0.5$ in the model runs shown in Figs. 1 and 3 |
+| $b$ | Water stress weight | $9.6$ in the model runs shown in Figs. 1 and 3 |
 | $m$ | Positive offset in the pest-loss denominator | $0.1$ in the main experiment |
 | $f$ | Fraction associated with random schedule updates | $0.05$ in the Fig. 4 configuration |
+
+Both weights stay fixed within an individual run. Figure 4 compares runs with different pairs of $a$ and $b$. [2017 paper, Figs. 1, 3, and 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5488911/)
 
 The four nearest neighbors are the sites used for decisions. The pest calculation uses the radius-$r$ neighborhood, and the water calculation uses every site in the lattice. [2017 paper, Figs. 2 and 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5488911/)
 
