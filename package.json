@@ -1,8 +1,15 @@
 {
-  "name": "subak",
+  "name": "@civilonia/subak",
   "version": "0.1.0",
   "description": "TypeScript library for the Subak irrigation simulator",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/civilonia/subak.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "type": "module",
   "exports": {
     ".": {

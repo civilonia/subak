@@ -5,7 +5,7 @@ import { expect, test } from "vitest";
 test("the library entry point can be imported by package name", () => {
   const result = spawnSync(
     process.execPath,
-    ["--input-type=module", "--eval", 'await import("subak")'],
+    ["--input-type=module", "--eval", 'await import("@civilonia/subak")'],
     { encoding: "utf8" },
   );
 
