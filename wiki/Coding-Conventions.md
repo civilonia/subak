@@ -18,7 +18,7 @@ Use descriptive names and start function names with a verb when they perform an 
 
 ## TypeScript and Modules
 
-- Write library code in strict TypeScript and use ECMAScript modules.
+- Write the simulator, CLI, and tests in strict TypeScript with ECMAScript modules.
 - Prefer `const` for bindings that are assigned once. Use `let` when reassignment is needed.
 - Prefer specific types. Use `unknown` for unvalidated external values and narrow the type before use.
 - Export the public API through `src/index.ts`. Keep argument handling and output in the CLI, with simulation calculations in the library.
@@ -26,4 +26,4 @@ Use descriptive names and start function names with a verb when they perform an 
 
 ## Checks Before Review
 
-Run `npm run typecheck`, `npm run lint`, and `npm test` before opening a pull request. The type checker covers the TypeScript source, ESLint checks JavaScript files, and Vitest runs the tests.
+Run `npm run typecheck`, `npm run lint`, and `npm test` before opening a pull request. The type checker covers the TypeScript source and tests. ESLint checks the JavaScript tooling configuration. Vitest runs the tests.

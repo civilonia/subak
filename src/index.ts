@@ -1,2 +1,37 @@
-// Public library entry point for the simulator implementation.
-export {};
+export {
+	Harvest,
+	Lattice,
+	LatticeSize,
+	PestOffset,
+	PestRadius,
+	PestWeight,
+	RandomUpdateFraction,
+	Schedule,
+	Seed,
+	SimulationState,
+	WaterWeight,
+	type CellCoordinate,
+	type CellObservation,
+	type DecisionRule,
+	type RandomState,
+	type SimulationConfig,
+} from "./model.ts";
+export {
+	calculateHarvests,
+	decideSchedules,
+	initialize,
+	majority,
+	maximum,
+	minority,
+	random,
+	transition,
+} from "./transition.ts";
+export {
+	decodeSimulationInput,
+	encodeSimulationInput,
+	encodeOutputFrame,
+	encodeOutputHeader,
+	inputByteLength,
+	outputFrameByteLength,
+	type SimulationInput,
+} from "./binary.ts";

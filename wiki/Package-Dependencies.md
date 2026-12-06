@@ -4,8 +4,9 @@ The library has zero runtime package dependencies. Development uses Node.js 26.1
 
 | Direct development dependency | Version | Purpose |
 | --- | --- | --- |
+| `@types/node` | 26.6.11 | Provide types for Node.js APIs used by the CLI and tests. |
 | `typescript` | 7.0.2 | Type-check the source and build JavaScript and type declarations for library consumers. |
-| `eslint` | 10.16.0 | Lint JavaScript files. |
+| `eslint` | 10.16.0 | Lint the JavaScript tooling configuration. |
 | `vitest` | 5.1.2 | Run library tests locally and in GitHub Actions. |
 
-Use `npm ci` to install the versions recorded in `package-lock.json`, including Vitest's Vite peer dependency. The README documents coding conventions. TypeScript checks `.ts` source files, and ESLint checks `.js` files.
+Use `npm ci` to install the versions recorded in `package-lock.json`, including Vitest's Vite peer dependency.

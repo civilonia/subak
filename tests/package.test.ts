@@ -13,7 +13,7 @@ test("the library entry point can be imported by package name", () => {
 });
 
 test("the command prints usage when asked for help", () => {
-  const result = spawnSync(process.execPath, ["src/cli.js", "--help"], {
+  const result = spawnSync(process.execPath, ["dist/cli.js", "--help"], {
     encoding: "utf8",
   });
 
@@ -22,7 +22,7 @@ test("the command prints usage when asked for help", () => {
 });
 
 test("the command rejects unsupported arguments", () => {
-  const result = spawnSync(process.execPath, ["src/cli.js", "--unknown"], {
+  const result = spawnSync(process.execPath, ["dist/cli.js", "--unknown"], {
     encoding: "utf8",
   });
 

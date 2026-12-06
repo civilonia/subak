@@ -9,15 +9,21 @@
 │       ├── ci.yml
 │       └── publish-wiki.yml
 ├── src/
-│   ├── cli.js
-│   └── index.ts
+│   ├── binary.ts
+│   ├── cli.ts
+│   ├── index.ts
+│   ├── model.ts
+│   └── transition.ts
 ├── tests/
-│   └── package.test.js
+│   ├── binary.test.ts
+│   ├── package.test.ts
+│   └── simulation.test.ts
 ├── wiki/
 │   ├── Coding-Conventions.md
 │   ├── Home.md
 │   ├── Package-Dependencies.md
 │   ├── Repository-Structure.md
+│   ├── Simulation-Design.md
 │   └── Simulation-Rules.md
 ├── .gitignore
 ├── .node-version
@@ -26,7 +32,8 @@
 ├── eslint.config.js
 ├── package-lock.json
 ├── package.json
-└── tsconfig.json
+├── tsconfig.json
+└── tsconfig.test.json
 ```
 
 | Path | Purpose |
@@ -43,3 +50,4 @@
 | `package.json` | Declare package dependencies and scripts. |
 | `package-lock.json` | Record the dependency versions resolved by npm. |
 | `tsconfig.json` | Configure TypeScript checks, JavaScript output, and type declarations. |
+| `tsconfig.test.json` | Type-check the source and tests without generating output. |
