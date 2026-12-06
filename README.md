@@ -22,16 +22,16 @@ npm install --global @civilonia/subak --registry=https://npm.pkg.github.com
 The same npm archive is available from GitHub Releases. Download the `.tgz` for the desired version and install it locally. [GitHub Releases](https://github.com/civilonia/subak/releases)
 
 ```sh
-npm install --global ./civilonia-subak-0.1.0.tgz
+npm install --global ./civilonia-subak-1.0.0.tgz
 ```
 
 Both installation methods provide the `subak` command. To use the library in a project, install the package as a project dependency and import it as `@civilonia/subak`.
 
 ## Releases
 
-Package versions use the plain `MAJOR.MINOR.PATCH` form from Semantic Versioning 2.0.0. A release tag adds a `v` prefix to the exact version in `package.json`. For example, version `0.1.0` uses tag `v0.1.0`. The release workflow rejects leading zeroes, prerelease identifiers, and build metadata. [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
+Publish a stable GitHub Release with a `vMAJOR.MINOR.PATCH` tag pointing to the commit to distribute. For example, a release tagged `v1.0.0` produces npm version `1.0.0`. The workflow rejects prereleases and tags with leading zeroes, prerelease identifiers, or build metadata. [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
-Pushing a release tag starts GitHub Actions. The workflow runs the tests, builds the npm archive, and runs a sample simulation in a fresh installation. It then publishes the archive to GitHub Packages and attaches it to the corresponding GitHub Release.
+Publishing the release starts GitHub Actions. The workflow copies the tag version into the package manifests in the runner, runs the tests, builds the npm archive, and runs a sample simulation in a fresh installation. It publishes the archive to GitHub Packages and attaches the same file to the published GitHub Release.
 
 ## Development Setup
 
