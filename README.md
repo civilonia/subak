@@ -10,6 +10,29 @@ subak input.bin --output output.bin
 
 The input path must resolve to a regular file in `SUBI` v1 format. The command writes a `SUBO` v1 output file with one frame for the initial state and each subsequent cycle. To create an input file, assemble a `SimulationConfig` from the configuration value objects and pass it with the cycle count to `encodeSimulationInput`. [Simulation Design](https://github.com/civilonia/subak/wiki/Simulation-Design)
 
+## Installation
+
+Subak is distributed as the npm package `@civilonia/subak`. To install from GitHub Packages, authenticate with a personal access token (classic) that has `read:packages` permission. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)
+
+```sh
+npm login --scope=@civilonia --registry=https://npm.pkg.github.com --auth-type=legacy
+npm install --global @civilonia/subak --registry=https://npm.pkg.github.com
+```
+
+The same npm archive is available from GitHub Releases. Download the `.tgz` for the desired version and install it locally. [GitHub Releases](https://github.com/civilonia/subak/releases)
+
+```sh
+npm install --global ./civilonia-subak-0.1.0.tgz
+```
+
+Both installation methods provide the `subak` command. To use the library in a project, install the package as a project dependency and import it as `@civilonia/subak`.
+
+## Releases
+
+Package versions use the plain `MAJOR.MINOR.PATCH` form from Semantic Versioning 2.0.0. A release tag adds a `v` prefix to the exact version in `package.json`. For example, version `0.1.0` uses tag `v0.1.0`. The release workflow rejects leading zeroes, prerelease identifiers, and build metadata. [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
+
+Pushing a release tag starts GitHub Actions. The workflow runs the tests, builds the npm archive, and runs a sample simulation in a fresh installation. It then publishes the archive to GitHub Packages and attaches it to the corresponding GitHub Release.
+
 ## Development Setup
 
 Open the repository in a Dev Containers compatible editor and reopen it in the container. The container uses Node.js 26 LTS and runs `npm ci` when created. For local development outside the container, use the Node.js version in `.node-version` and run `npm ci` from the repository root.

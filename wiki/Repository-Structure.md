@@ -7,7 +7,8 @@
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml
-│       └── publish-wiki.yml
+│       ├── publish-wiki.yml
+│       └── release.yml
 ├── src/
 │   ├── binary.ts
 │   ├── cli.ts
@@ -39,7 +40,7 @@
 | Path | Purpose |
 | --- | --- |
 | `.devcontainer/` | Define the development container used to build and test the TypeScript project. |
-| `.github/workflows/` | Run automated checks for pull requests and publish the GitHub Wiki. |
+| `.github/workflows/` | Run pull request checks, publish the GitHub Wiki, and distribute tagged releases. |
 | `src/` | Contain the simulator core and the command-line entry point. The core calculates model results. The command reads settings and exports those results. |
 | `tests/` | Verify the simulator’s calculations and the command’s behavior with small, repeatable cases. |
 | `wiki/` | English Markdown documentation for the project’s GitHub Wiki. |

@@ -1,0 +1,136 @@
+name: Release Subak
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@civilonia"
+
+      - name: Validate release tag
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Use a vMAJOR.MINOR.PATCH release tag without leading zeroes or suffixes."
+            exit 1
+          fi
+          version="${TAG#v}"
+          if [[ "$(node -p 'require("./package.json").version')" != "$version" ]]; then
+            echo "The release tag must match the version in package.json."
+            exit 1
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+      - name: Pack and test the npm archive
+        id: archive
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/civilonia-subak-$VERSION.tgz"
+          test -f "$archive"
+
+          smoke_dir="$(mktemp -d "$RUNNER_TEMP/subak-smoke.XXXXXXXX")"
+          cd "$smoke_dir"
+          npm install --offline --ignore-scripts --no-audit --no-fund "$archive"
+          node --input-type=module <<'NODE'
+          import { writeFileSync } from "node:fs";
+          import {
+            Harvest, LatticeSize, PestOffset, PestRadius, PestWeight, RandomUpdateFraction,
+            Seed, WaterWeight, encodeSimulationInput, maximum,
+          } from "@civilonia/subak";
+
+          const config = {
+            latticeSize: new LatticeSize(2),
+            seed: new Seed(42),
+            decisionRule: maximum,
+            baseHarvest: new Harvest(5),
+            pestRadius: new PestRadius(2),
+            pestWeight: new PestWeight(0.5),
+            waterWeight: new WaterWeight(9.6),
+            pestOffset: new PestOffset(0.1),
+            randomUpdateFraction: new RandomUpdateFraction(0),
+          };
+          writeFileSync("input.bin", encodeSimulationInput({ config, cycleCount: 1 }));
+          NODE
+          node_modules/.bin/subak input.bin --output output.bin
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+
+          const recording = readFileSync("output.bin");
+          assert.equal(recording.toString("ascii", 0, 4), "SUBO");
+          assert.equal(recording.readUInt32LE(10), 2);
+          assert.equal(recording.length, 94);
+          NODE
+          echo "path=$archive" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to GitHub Packages
+        env:
+          ARCHIVE: ${{ steps.archive.outputs.path }}
+          VERSION: ${{ steps.version.outputs.value }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "$(npm view "@civilonia/subak@$VERSION" version)" == "$VERSION" ]]; then
+            published_dir="$(mktemp -d "$RUNNER_TEMP/subak-published.XXXXXXXX")"
+            npm pack "@civilonia/subak@$VERSION" --ignore-scripts --pack-destination "$published_dir"
+            if ! cmp -s "$ARCHIVE" "$published_dir/$(basename "$ARCHIVE")"; then
+              echo "This version already exists with different contents."
+              exit 1
+            fi
+          else
+            npm publish "$ARCHIVE"
+          fi
+
+      - name: Create GitHub Release
+        env:
+          TAG: ${{ github.ref_name }}
+          ARCHIVE: ${{ steps.archive.outputs.path }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if assets="$(gh release view "$TAG" --json assets --jq '.assets[].name')"; then
+            filename="$(basename "$ARCHIVE")"
+            if grep -Fxq "$filename" <<< "$assets"; then
+              asset_dir="$(mktemp -d "$RUNNER_TEMP/subak-release.XXXXXXXX")"
+              gh release download "$TAG" --pattern "$filename" --dir "$asset_dir"
+              if ! cmp -s "$ARCHIVE" "$asset_dir/$filename"; then
+                echo "The release already contains a different archive."
+                exit 1
+              fi
+            else
+              gh release upload "$TAG" "$ARCHIVE"
+            fi
+          else
+            gh release create "$TAG" "$ARCHIVE" --verify-tag --generate-notes
+          fi
