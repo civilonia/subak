@@ -3,11 +3,16 @@
     "target": "ES2022",
     "module": "NodeNext",
     "lib": ["ES2022"],
-    "types": [],
+    "types": ["node"],
     "rootDir": "./src",
     "outDir": "./dist",
     "declaration": true,
     "strict": true,
+    "allowUnreachableCode": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
     "noEmitOnError": true
   },
   "include": ["src/**/*.ts"]

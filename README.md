@@ -1,6 +1,14 @@
 # Subak
 
-Subak is a TypeScript library for the Subak irrigation simulator. The development setup provides an importable library entry point and a command that displays usage. Simulation behavior will be added as the model is implemented.
+Subak is a TypeScript library and command-line tool for the Subak irrigation simulator.
+
+## Run a Simulation
+
+```sh
+subak input.bin --output output.bin
+```
+
+The input path must resolve to a regular file in `SUBI` v1 format. The command writes a `SUBO` v1 output file with one frame for the initial state and each subsequent cycle. To create an input file, assemble a `SimulationConfig` from the configuration value objects and pass it with the cycle count to `encodeSimulationInput`. [Simulation Design](https://github.com/civilonia/subak/wiki/Simulation-Design)
 
 ## Development Setup
 
@@ -9,13 +17,13 @@ Open the repository in a Dev Containers compatible editor and reopen it in the c
 | Command | Purpose |
 | --- | --- |
 | `npm run build` | Generate JavaScript and type declarations in `dist/`. |
-| `npm run typecheck` | Check the library's TypeScript source. |
-| `npm run lint` | Check JavaScript files with ESLint. |
-| `npm test` | Build the library and run the Vitest suite. |
-| `node src/cli.js --help` | Show command usage. |
+| `npm run typecheck` | Check the TypeScript source and tests. |
+| `npm run lint` | Check the JavaScript tooling configuration with ESLint. |
+| `npm test` | Build the project and run the Vitest suite. |
+| `node src/cli.ts --help` | Show command usage from the TypeScript source. |
 | `npm pack` | Build and create the npm package archive. |
 
-GitHub Actions runs lint, tests, and a package dry run on pull requests.
+GitHub Actions runs lint, type checking, tests, and a package dry run on pull requests.
 
 ## Project Wiki
 
